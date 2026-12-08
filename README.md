@@ -97,6 +97,16 @@ How to run
   
   Note that you can save plots from within the Shiny app. It is possible to view results from more than one database by applying `prepareForEvidenceExplorer` to the Results file from each database, and using the same data folder. Set `blind = FALSE` if you wish to be unblinded to the final results.
 
+6. Viewing CohortDiagnostics results (`extras/ViewDiagnostics.R`) needs a few Shiny packages that are not in `renv.lock`. Install them once before launching the Diagnostics Explorer:
+
+	```r
+	install.packages(c("shinyjs", "shinycssloaders", "reactable"))
+	# markdownInput is archived on CRAN; install the archived version:
+	remotes::install_version("markdownInput", repos = "https://cran.r-project.org")
+	```
+
+	When R offers to update other packages during these installs, skip the updates so the versions in `renv.lock` are kept. The explorer binds to port 4001 on all interfaces; open `http://<server-ip>:4001` in a browser.
+
 License
 =======
 The APACdementia package is licensed under Apache License 2.0
