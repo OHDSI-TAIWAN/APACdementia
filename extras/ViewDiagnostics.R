@@ -22,9 +22,12 @@ CohortDiagnostics::createMergedResultsFile(
 )
 
 # Bind to all interfaces on port 4001 (adjust if this port is in use).
-options(shiny.port = 4001)
+# runOverNetwork = TRUE calls the Windows-only "ipconfig" command and fails on
+# Linux/macOS servers, so bind to all interfaces with shiny.host instead and
+# open http://<server-ip>:4001 in a browser.
+options(shiny.port = 4001, shiny.host = "0.0.0.0")
 CohortDiagnostics::launchDiagnosticsExplorer(
   sqliteDbPath   = sqliteDb,
-  runOverNetwork = TRUE,
+  runOverNetwork = FALSE,
   port           = 4001
 )

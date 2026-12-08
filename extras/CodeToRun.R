@@ -113,10 +113,13 @@ CohortDiagnostics::createMergedResultsFile(
 )
 
 # Bind to all interfaces on port 4001 (adjust if the port is in use).
-options(shiny.port = 4001)
+# runOverNetwork = TRUE calls the Windows-only "ipconfig" command and fails on
+# Linux/macOS servers, so bind to all interfaces with shiny.host instead and
+# open http://<server-ip>:4001 in a browser.
+options(shiny.port = 4001, shiny.host = "0.0.0.0")
 CohortDiagnostics::launchDiagnosticsExplorer(
   sqliteDbPath   = sqliteDb,
-  runOverNetwork = TRUE,
+  runOverNetwork = FALSE,
   port           = 4001
 )
 
@@ -125,4 +128,6 @@ dataFolder <- file.path(outputFolder, "shinyData")
 
 # You can inspect the results if you want:
 prepareForEvidenceExplorer(resultsZipFile = resultsZipFile, dataFolder = dataFolder)
-launchEvidenceExplorer(dataFolder = dataFolder, blind = F, launch.browser = T)
+# blind = TRUE hides effect estimates so that study diagnostics are reviewed first
+# (protocol v0.3, Section 8.6). Set blind = FALSE only after diagnostics are reviewed.
+launchEvidenceExplorer(dataFolder = dataFolder, blind = TRUE, launch.browser = FALSE)
